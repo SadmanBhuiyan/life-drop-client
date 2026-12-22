@@ -67,6 +67,8 @@ export const askChatbot = (message) =>
 export const uploadImage = (image) =>
   request("/api/uploads", { method: "POST", body: { image } });
 
+export const getServerMeta = () => request("/api/meta");
+
 // ---------- Donation requests ----------
 
 export const getDonationRequest = (id) =>
@@ -129,3 +131,14 @@ export const getFunds = () => authRequest("/api/funds");
 
 export const giveFund = (amount) =>
   authRequest("/api/funds", { method: "POST", body: { amount } });
+
+export const createPaymentCheckout = (amount) =>
+  authRequest("/api/payments/checkout", {
+    method: "POST",
+    body: { amount },
+  });
+
+export const verifyStripePayment = (sessionId) =>
+  authRequest(
+    `/api/payments/verify?session_id=${encodeURIComponent(sessionId)}`
+  );
