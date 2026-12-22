@@ -50,4 +50,82 @@ export function queryString(params = {}) {
   return text ? `?${text}` : "";
 }
 
-// Feature endpoints will be added here as each part of Life Drop is built.
+// ---------- Public ----------
+
+export const getPublicDonationRequests = () =>
+  request("/api/donation-requests");
+
+export const searchDonors = (params = {}) =>
+  request(`/api/donors/search${queryString(params)}`);
+
+export const sendContactMessage = (body) =>
+  request("/api/contact", { method: "POST", body });
+
+export const askChatbot = (message) =>
+  request("/api/chatbot", { method: "POST", body: { message } });
+
+export const uploadImage = (image) =>
+  request("/api/uploads", { method: "POST", body: { image } });
+
+// ---------- Donation requests ----------
+
+export const getDonationRequest = (id) =>
+  authRequest(`/api/donation-requests/${id}`);
+
+export const createDonationRequest = (body) =>
+  authRequest("/api/donation-requests", { method: "POST", body });
+
+export const updateDonationRequest = (id, body) =>
+  authRequest(`/api/donation-requests/${id}`, { method: "PATCH", body });
+
+export const deleteDonationRequest = (id) =>
+  authRequest(`/api/donation-requests/${id}`, { method: "DELETE" });
+
+export const donateToRequest = (id) =>
+  authRequest(`/api/donation-requests/${id}/donate`, { method: "POST" });
+
+export const updateDonationStatus = (id, status) =>
+  authRequest(`/api/donation-requests/${id}/status`, {
+    method: "PATCH",
+    body: { status },
+  });
+
+export const getMyDonationRequests = (params = {}) =>
+  authRequest(`/api/my-donation-requests${queryString(params)}`);
+
+export const getAllDonationRequests = (params = {}) =>
+  authRequest(`/api/all-donation-requests${queryString(params)}`);
+
+export const getDashboardOverview = () =>
+  authRequest("/api/dashboard/overview");
+
+// ---------- Profile ----------
+
+export const getProfile = () => authRequest("/api/profile");
+
+export const updateProfile = (body) =>
+  authRequest("/api/profile", { method: "PATCH", body });
+
+// ---------- Admin users ----------
+
+export const getAdminUsers = (params = {}) =>
+  authRequest(`/api/admin/users${queryString(params)}`);
+
+export const setUserStatus = (id, status) =>
+  authRequest(`/api/admin/users/${id}/status`, {
+    method: "PATCH",
+    body: { status },
+  });
+
+export const setUserRole = (id, role) =>
+  authRequest(`/api/admin/users/${id}/role`, {
+    method: "PATCH",
+    body: { role },
+  });
+
+// ---------- Funding ----------
+
+export const getFunds = () => authRequest("/api/funds");
+
+export const giveFund = (amount) =>
+  authRequest("/api/funds", { method: "POST", body: { amount } });
