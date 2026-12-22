@@ -5,16 +5,15 @@ import { APIError } from "better-auth/api";
 import { ObjectId } from "mongodb";
 import { client, db } from "@/lib/db";
 
-// Next.js imports route handlers while building, before real env values may
-// exist locally. This placeholder only covers the build step; at runtime a
-// missing BETTER_AUTH_SECRET still raises Better Auth's normal error.
-const buildTimeSecret =
-  "life-drop-build-only-placeholder-not-for-production-use";
+// Next.js imports route handlers while building and during local development,
+// before real env values may exist. The placeholder is only used outside
+// production; a deployed app must provide BETTER_AUTH_SECRET.
+const devSecret = "life-drop-local-development-secret-change-me";
+const canUseDevSecret =
+  process.env.NODE_ENV !== "production" ||
+  process.env.NEXT_PHASE === "phase-production-build";
 const secret =
-  process.env.BETTER_AUTH_SECRET ||
-  (process.env.NEXT_PHASE === "phase-production-build"
-    ? buildTimeSecret
-    : undefined);
+  process.env.BETTER_AUTH_SECRET || (canUseDevSecret ? devSecret : undefined);
 
 export const auth = betterAuth({
   secret,
