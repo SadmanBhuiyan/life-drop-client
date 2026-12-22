@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
-import { initials } from "@/lib/format";
 import { roleLabel } from "@/lib/roles";
 import Logo from "@/components/logo";
 import ThemeToggle from "@/components/theme-toggle";
+import UserAvatar from "@/components/ui/user-avatar";
 
 export default function Navbar() {
   const router = useRouter();
@@ -83,21 +82,11 @@ export default function Navbar() {
                   className="btn btn-ghost btn-circle ml-1"
                   aria-label="Open account menu"
                 >
-                  <span className="avatar">
-                    <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-sm font-bold text-primary">
-                      {user.image ? (
-                        <Image
-                          src={user.image}
-                          alt={user.name || "User avatar"}
-                          width={36}
-                          height={36}
-                          className="size-full object-cover"
-                        />
-                      ) : (
-                        initials(user.name)
-                      )}
-                    </span>
-                  </span>
+                  <UserAvatar
+                    name={user.name}
+                    image={user.image}
+                    className="size-9 text-sm"
+                  />
                 </button>
 
                 <ul
@@ -181,19 +170,11 @@ export default function Navbar() {
             {user ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-sm font-bold text-primary">
-                    {user.image ? (
-                      <Image
-                        src={user.image}
-                        alt={user.name || "User avatar"}
-                        width={40}
-                        height={40}
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      initials(user.name)
-                    )}
-                  </span>
+                  <UserAvatar
+                    name={user.name}
+                    image={user.image}
+                    className="size-10 text-sm"
+                  />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">{user.name}</p>
                     <p className="truncate text-xs text-base-content/60">
