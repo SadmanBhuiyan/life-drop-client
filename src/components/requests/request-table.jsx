@@ -176,15 +176,14 @@ export default function RequestTable({
                         </select>
                       )}
 
-                      <Link
-                        href={`/donation-requests/${request.id}`}
-                        className="btn btn-ghost btn-xs rounded-full"
-                      >
-                        <Eye className="size-3.5" /> View
-                      </Link>
-
                       {(mode === "donor" || mode === "admin") && (
                         <>
+                          <Link
+                            href={`/donation-requests/${request.id}`}
+                            className="btn btn-ghost btn-xs rounded-full"
+                          >
+                            <Eye className="size-3.5" /> View
+                          </Link>
                           <Link
                             href={`/dashboard/edit-donation-request/${request.id}`}
                             className="btn btn-ghost btn-xs rounded-full"
