@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   HandHeart,
   Loader2,
@@ -9,16 +10,28 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
-import { getFunds, giveFund } from "@/lib/api";
+import {
+  createPaymentCheckout,
+  getFunds,
+  getServerMeta,
+  giveFund,
+  verifyStripePayment,
+} from "@/lib/api";
 import { formatDateTime, formatTaka } from "@/lib/format";
 
 const QUICK_AMOUNTS = [100, 500, 1000, 2000];
 
 export default function FundingPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const handledPaymentRef = useRef(false);
+
   const [funds, setFunds] = useState([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  const [gatewayMode, setGatewayMode] = useState("manual");
   const [modalOpen, setModalOpen] = useState(false);
   const [amount, setAmount] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -27,15 +40,7 @@ export default function FundingPage() {
   const loadFunds = () => {
     setLoading(true);
     setError("");
-    getFunds()
-      .then((data) => {
-        setFunds(data.funds || []);
-        setTotal(data.total || 0);
-      })
-      .catch((loadError) =>
-        setError(loadError.message || "Could not load funding records")
-      )
-      .finally(() => setLoading(false));
+    setReloadKey((value) => value + 1);
   };
 
   useEffect(() => {
@@ -59,7 +64,70 @@ export default function FundingPage() {
     return () => {
       active = false;
     };
+  }, [reloadKey]);
+
+  useEffect(() => {
+    let active = true;
+
+    getServerMeta()
+      .then((data) => {
+        if (active) setGatewayMode(data.paymentGateway || "manual");
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
   }, []);
+
+  // Handles the redirect back from Stripe or SSLCommerz.
+  useEffect(() => {
+    const payment = searchParams.get("payment");
+    const sessionId = searchParams.get("session_id");
+
+    if (!payment || handledPaymentRef.current) return;
+    handledPaymentRef.current = true;
+
+    let active = true;
+
+    const finish = async () => {
+      try {
+        if (payment === "success") {
+          if (sessionId) {
+            const data = await verifyStripePayment(sessionId);
+            if (active) {
+              toast.success(
+                data.message || "Thank you for supporting Life Drop!"
+              );
+            }
+          } else if (active) {
+            toast.success("Thank you for supporting Life Drop!");
+          }
+
+          if (active) {
+            setLoading(true);
+            setReloadKey((value) => value + 1);
+          }
+        } else if (payment === "cancel") {
+          if (active) toast.error("Payment was canceled.");
+        } else {
+          if (active) toast.error("Payment could not be completed.");
+        }
+      } catch (verifyError) {
+        if (active) {
+          toast.error(verifyError.message || "Could not verify the payment");
+        }
+      } finally {
+        if (active) router.replace("/funding");
+      }
+    };
+
+    finish();
+
+    return () => {
+      active = false;
+    };
+  }, [searchParams, router]);
 
   const closeModal = () => {
     if (submitting) return;
@@ -80,6 +148,14 @@ export default function FundingPage() {
     setSubmitting(true);
 
     try {
+      const checkout = await createPaymentCheckout(numericAmount);
+
+      if (checkout.url) {
+        toast.message("Redirecting to the secure payment page...");
+        window.location.assign(checkout.url);
+        return;
+      }
+
       const data = await giveFund(numericAmount);
       const fund = data.fund;
       setFunds((current) => [fund, ...current]);
@@ -286,9 +362,9 @@ export default function FundingPage() {
               </div>
 
               <p className="rounded-2xl bg-base-200/70 p-3 text-xs leading-relaxed text-base-content/60">
-                Online payment gateway checkout (Stripe or SSLCommerz) will be
-                enabled as soon as its keys are added to the server
-                environment. Until then your contribution is recorded directly.
+                {gatewayMode === "stripe" || gatewayMode === "sslcommerz"
+                  ? `You will be redirected to the secure ${gatewayMode === "stripe" ? "Stripe" : "SSLCommerz"} payment page to complete your contribution.`
+                  : "No online payment gateway is configured yet. Your contribution will be recorded directly. Add Stripe or SSLCommerz keys to the server environment to enable secure online checkout."}
               </p>
 
               <div className="modal-action">
