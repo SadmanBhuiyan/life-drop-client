@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "@/components/logo";
+import XLogo from "@/components/x-logo";
 
 export default function Footer() {
   return (
@@ -40,7 +41,24 @@ export default function Footer() {
                 Login
               </Link>
             </li>
+            <li>
+              <Link href="/register" className="hover:text-primary">
+                Register
+              </Link>
+            </li>
           </ul>
+
+          <div className="mt-5">
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Life Drop on X"
+              className="flex size-10 items-center justify-center rounded-full bg-neutral-content/10 transition hover:bg-primary hover:text-primary-content"
+            >
+              <XLogo className="size-4" />
+            </a>
+          </div>
         </div>
 
         <div>
