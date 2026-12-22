@@ -5,11 +5,11 @@ import XLogo from "@/components/x-logo";
 
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-neutral text-neutral-content">
+    <footer className="mt-20 border-t border-base-300 bg-base-200 text-base-content">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4 lg:col-span-2">
           <Logo />
-          <p className="max-w-sm text-sm leading-relaxed text-neutral-content/70">
+          <p className="max-w-sm text-sm leading-relaxed text-base-content/70">
             Life Drop is a simple blood donation network that connects people
             who need blood with willing donors nearby. One small act can save a
             life.
@@ -20,7 +20,7 @@ export default function Footer() {
           <h3 className="mb-4 font-sans text-sm font-bold tracking-wide uppercase">
             Explore
           </h3>
-          <ul className="space-y-2.5 text-sm text-neutral-content/75">
+          <ul className="space-y-2.5 text-sm text-base-content/70">
             <li>
               <Link href="/" className="hover:text-primary">
                 Home
@@ -54,7 +54,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Life Drop on X"
-              className="flex size-10 items-center justify-center rounded-full bg-neutral-content/10 transition hover:bg-primary hover:text-primary-content"
+              className="flex size-10 items-center justify-center rounded-full bg-base-300 text-base-content/80 transition hover:bg-primary hover:text-primary-content"
             >
               <XLogo className="size-4" />
             </a>
@@ -65,7 +65,7 @@ export default function Footer() {
           <h3 className="mb-4 font-sans text-sm font-bold tracking-wide uppercase">
             Contact
           </h3>
-          <ul className="space-y-3 text-sm text-neutral-content/75">
+          <ul className="space-y-3 text-sm text-base-content/70">
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
               <span>Dhaka, Bangladesh</span>
@@ -86,8 +86,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-neutral-content/10">
-        <div className="page-shell flex flex-col items-center justify-between gap-2 py-5 text-xs text-neutral-content/60 sm:flex-row">
+      <div className="border-t border-base-300">
+        <div className="page-shell flex flex-col items-center justify-between gap-2 py-5 text-xs text-base-content/55 sm:flex-row">
           <p>© Life Drop. All rights reserved.</p>
           <p>Donate blood. Share life.</p>
         </div>
