@@ -8,16 +8,24 @@ export async function request(path, options = {}) {
 
   const isFormData = body instanceof FormData;
 
-  const res = await fetch(`${API_URL}${path}`, {
-    cache: "no-store",
-    ...rest,
-    headers: {
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(isFormData ? {} : { "Content-Type": "application/json" }),
-      ...headers,
-    },
-    body: isFormData ? body : body ? JSON.stringify(body) : undefined,
-  });
+  let res;
+
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      cache: "no-store",
+      ...rest,
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(isFormData ? {} : { "Content-Type": "application/json" }),
+        ...headers,
+      },
+      body: isFormData ? body : body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error(
+      `Could not connect to the Life Drop server at ${API_URL}. Please make sure the server is running and try again.`
+    );
+  }
 
   const data = await res.json().catch(() => ({}));
 

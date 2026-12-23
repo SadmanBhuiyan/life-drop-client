@@ -80,6 +80,8 @@
 4. Open [http://localhost:3000](http://localhost:3000).
 
 > The home page and build work even before real env values are added. Login, registration and database pages need `MONGODB_URI` and `BETTER_AUTH_SECRET` to work. In local development a fallback secret is used when `BETTER_AUTH_SECRET` is blank; production deployments must set a real secret.
+>
+> **Important:** run the server (`npm run dev` in `life-drop-server`, port 8000) at the same time as the client. If the server is not running, pages that load data show a "Could not connect to the Life Drop server" message.
 
 ### Available scripts
 
