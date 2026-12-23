@@ -99,11 +99,12 @@ export const auth = betterAuth({
       },
     },
   },
-  // Covers local development, the canonical Vercel alias and preview URLs.
+  // Covers local development on any port, the Vercel alias and preview URLs.
   trustedOrigins: [
     process.env.BETTER_AUTH_URL,
     process.env.NEXT_PUBLIC_APP_URL,
-    "http://localhost:3000",
+    "http://localhost:*",
+    "http://127.0.0.1:*",
     "https://life-drop*.vercel.app",
   ].filter(Boolean),
   plugins: [
