@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { authClient } from "@/lib/auth-client";
 import { getProfile, updateProfile } from "@/lib/api";
 import { BLOOD_GROUPS } from "@/lib/constants";
 import { DISTRICT_NAMES, getUpazilas } from "@/lib/bangladesh-data";
@@ -27,6 +28,7 @@ const emptyForm = {
 };
 
 export default function ProfileForm() {
+  const { refetch: refetchSession } = authClient.useSession();
   const [profile, setProfile] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(true);
@@ -144,6 +146,12 @@ export default function ProfileForm() {
         upazila: user.upazila || "",
       });
       setEditing(false);
+      // Keep the sidebar/navbar name and avatar in sync without a page refresh.
+      try {
+        await refetchSession();
+      } catch {
+        // The profile was saved even if refreshing the session failed.
+      }
       toast.success(data.message || "Profile updated successfully");
     } catch (saveError) {
       setActionError(saveError.message || "Could not update your profile");

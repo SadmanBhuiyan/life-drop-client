@@ -86,19 +86,28 @@ export default function DashboardShell({ children }) {
   }, [isPending, user, role, pathname, router, signingOut]);
 
   const handleSignOut = async () => {
+    if (signingOut) return;
+
     setSigningOut(true);
-    const { error } = await authClient.signOut();
 
-    if (error) {
+    try {
+      const { error } = await authClient.signOut();
+
+      if (error) {
+        setSigningOut(false);
+        toast.error(error.message || "We could not sign you out. Please try again.");
+        return;
+      }
+
+      toast.success("You have been logged out");
+      setMobileOpen(false);
       setSigningOut(false);
-      toast.error(error.message || "We could not sign you out. Please try again.");
-      return;
+      router.replace("/");
+      router.refresh();
+    } catch {
+      setSigningOut(false);
+      toast.error("We could not sign you out. Please try again.");
     }
-
-    toast.success("You have been logged out");
-    setMobileOpen(false);
-    router.push("/");
-    router.refresh();
   };
 
   const accessBlocked =
