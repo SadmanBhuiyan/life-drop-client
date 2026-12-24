@@ -7,7 +7,7 @@
 - **Name:** Life Drop
 - **Purpose:** Let donors find and respond to blood donation requests, and let volunteers and admins manage requests, users and funding from a responsive dashboard.
 - **Live URL:** https://life-drop-95f1ef.vercel.app
-- **Backend repository:** `[../life-drop-server](https://github.com/SadmanBhuiyan/life-drop-server)` (Express + MongoDB API in a single `index.js`)
+- **Backend repository:** [`[../life-drop-server](https://github.com/SadmanBhuiyan/life-drop-server)`](https://github.com/SadmanBhuiyan/life-drop-server) (Express + MongoDB API in a single `index.js`)
 - **Tech stack:** Next.js App Router (JavaScript), DaisyUI + Tailwind CSS v4, Better Auth with MongoDB adapter and JWT plugin, Express + MongoDB backend
 
 ## Features
