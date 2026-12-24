@@ -25,7 +25,7 @@
 ### Private
 
 - Private donation request details page with all creation information, a Donate button, and a confirmation modal with read-only donor name and email. Confirming changes status from `pending` to `inprogress`.
-- Private funding page with total funds, funding history table (user name, amount, date) and a Give fund flow. Supports manual recording, Stripe Checkout or SSLCommerz depending on server configuration.
+- Private funding page with total funds, funding history table (user name, amount, date) and a Give fund flow. Supports manual recording or Stripe Checkout depending on server configuration.
 - Dashboard with a responsive sidebar-only layout (no public navbar on top) and role-based navigation:
   - **Donor dashboard home:** welcome message, up to 3 recent own requests, status/donor info, Done/Cancel buttons only while `inprogress`, edit/delete confirmation/view actions, "View my all request" button, and request activity charts.
   - **My Donation Requests:** all own requests with status filter and pagination.
@@ -104,7 +104,7 @@ Never commit real secrets; `.env` and `.env.*` are ignored except `.env.example`
 | `NEXT_PUBLIC_SERVER_URL` | Yes | URL of the Life Drop Express server |
 | `MONGODB_URI` | Yes | MongoDB connection string (same database as the server, `life_drop`) |
 
-Optional features such as ImgBB uploads, Gemini chatbot and Stripe/SSLCommerz are configured in the server `.env`.
+Optional features such as ImgBB uploads, Gemini chatbot and Stripe are configured in the server `.env`.
 
 ## Routes
 
@@ -147,7 +147,7 @@ New users start as active donors. To create the first admin, change a user's `ro
 - **District and upazila data:** `src/lib/bangladesh-data.js` is generated from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode) with 64 districts and 497 upazilas.
 - **Avatar uploads:** uploaded to ImgBB through the server `POST /api/uploads` endpoint using `IMGBB_API_KEY`.
 - **Chatbot:** floating widget on public pages, calling `POST /api/chatbot`. Replies always include the medical disclaimer.
-- **Funding:** the Give fund modal calls `POST /api/payments/checkout`; if Stripe or SSLCommerz is configured on the server the user is redirected to the secure payment page, otherwise the contribution is recorded directly through `POST /api/funds`.
+- **Funding:** the Give fund modal calls `POST /api/payments/checkout`; if Stripe is configured on the server the user is redirected to Stripe Checkout, otherwise the contribution is recorded directly through `POST /api/funds`.
 
 ## Project Structure
 

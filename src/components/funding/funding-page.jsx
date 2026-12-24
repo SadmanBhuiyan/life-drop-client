@@ -80,7 +80,7 @@ export default function FundingPage() {
     };
   }, []);
 
-  // Handles the redirect back from Stripe or SSLCommerz.
+  // Handles the redirect back from Stripe Checkout.
   useEffect(() => {
     const payment = searchParams.get("payment");
     const sessionId = searchParams.get("session_id");
@@ -362,9 +362,9 @@ export default function FundingPage() {
               </div>
 
               <p className="rounded-2xl bg-base-200/70 p-3 text-xs leading-relaxed text-base-content/60">
-                {gatewayMode === "stripe" || gatewayMode === "sslcommerz"
-                  ? `You will be redirected to the secure ${gatewayMode === "stripe" ? "Stripe" : "SSLCommerz"} payment page to complete your contribution.`
-                  : "No online payment gateway is configured yet. Your contribution will be recorded directly. Add Stripe or SSLCommerz keys to the server environment to enable secure online checkout."}
+                {gatewayMode === "stripe"
+                  ? "You will be redirected to the secure Stripe payment page to complete your contribution."
+                  : "Stripe is not configured yet. Your contribution will be recorded directly. Add Stripe keys to the server environment to enable secure online checkout."}
               </p>
 
               <div className="modal-action">
