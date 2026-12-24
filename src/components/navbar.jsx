@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
@@ -12,7 +12,6 @@ import ThemeToggle from "@/components/theme-toggle";
 import UserAvatar from "@/components/ui/user-avatar";
 
 export default function Navbar() {
-  const router = useRouter();
   const pathname = usePathname();
   const { data: session, isPending } = authClient.useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -41,9 +40,8 @@ export default function Navbar() {
 
       toast.success("You have been logged out");
       setMobileOpen(false);
-      setSigningOut(false);
-      router.replace("/");
-      router.refresh();
+      // A full reload clears any cached authenticated page state.
+      window.location.replace("/");
     } catch {
       setSigningOut(false);
       toast.error("We could not sign you out. Please try again.");

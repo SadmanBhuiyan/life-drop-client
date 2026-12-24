@@ -101,9 +101,8 @@ export default function DashboardShell({ children }) {
 
       toast.success("You have been logged out");
       setMobileOpen(false);
-      setSigningOut(false);
-      router.replace("/");
-      router.refresh();
+      // A full reload clears cached dashboard state and private pages.
+      window.location.replace("/");
     } catch {
       setSigningOut(false);
       toast.error("We could not sign you out. Please try again.");
