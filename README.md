@@ -20,7 +20,7 @@
 - Donor search page with blood group, district and upazila filters. No donors are shown until the search button is pressed.
 - Login and registration pages with email/password. No social login, email verification or forgot/reset password flow.
 - Registration fields: email, name, avatar (ImgBB upload), blood group, district, upazila, password and confirm password. New accounts are active donors.
-- Floating blood donation chatbot with a medical-advice disclaimer. Uses Google Gemini when configured on the server, otherwise a built-in guide.
+- Floating blood donation chatbot with a medical-advice disclaimer. Uses Google Gemini when configured on the server, otherwise a built-in guide. It can also answer website questions using live aggregate counts (open requests, active donors, total funding) without exposing private data.
 
 ### Private
 

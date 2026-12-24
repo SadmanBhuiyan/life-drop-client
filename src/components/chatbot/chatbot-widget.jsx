@@ -8,6 +8,7 @@ const DEFAULT_DISCLAIMER =
   "This is general blood donation information, not medical advice. Please consult a healthcare professional for personal medical advice.";
 
 const SUGGESTIONS = [
+  "How many requests are open?",
   "Who can donate blood?",
   "How do I prepare?",
   "What happens during donation?",
@@ -17,7 +18,7 @@ const SUGGESTIONS = [
 const INITIAL_MESSAGE = {
   role: "assistant",
   content:
-    "Hi! I'm the Life Drop blood donation guide. Ask me about eligibility, preparation, the donation process or aftercare.",
+    "Hi! I'm the Life Drop assistant. Ask me about blood donation, open request counts, or how to use this website.",
 };
 
 export default function ChatbotWidget() {
